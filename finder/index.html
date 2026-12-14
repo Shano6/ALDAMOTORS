@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>აკუმულატორის შერჩევა მანქანის მიხედვით — ალდამოტორსი</title>
+<meta name="description" content="აირჩიე მანქანის მარკა, მოდელი და წელი და ნახე, რომელი აკუმულატორი ერგება: ტევადობა, ზომა, პლიუსის მხარე და ტექნოლოგია.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#d6262f">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+<style>
+/* ---------- Battery finder (bf) — uses the site's tokens from style.css ---------- */
+.bf{display:grid;gap:24px}
+@media (min-width:1024px){.bf{grid-template-columns:380px 1fr;align-items:start}}
+.bf__form{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:20px;display:grid;gap:16px}
+@media (min-width:1024px){.bf__form{position:sticky;top:calc(var(--hd-h) + 16px)}}
+.bf__form h2{font-size:20px}
+.bf__field{display:grid;gap:6px}
+.bf__field label{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.bf__n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red-soft);color:var(--red);font:800 13px/1 var(--font)}
+.bf__field select{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;padding:10px 44px 10px 14px;border:1.5px solid var(--line-2);border-radius:var(--r-md);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b616e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;font-size:16px;cursor:pointer}
+.bf__field select:hover:not(:disabled){border-color:var(--ink-2)}
+.bf__field select:disabled{background-color:var(--soft);color:var(--muted);cursor:not-allowed}
+.bf__reset{justify-self:start;background:none;border:0;padding:4px 0;color:var(--blue);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bf__help{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.bf__help a{font-weight:600}
+
+.bf__empty{border:1.5px dashed var(--line-2);border-radius:var(--r-lg);padding:32px 24px;text-align:center;color:var(--muted);background:var(--soft)}
+.bf__empty svg{width:56px;height:56px;color:var(--line-2);margin-bottom:8px}
+.bf__empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+
+.bf__results{display:grid;gap:20px}
+.bf__car{font-size:22px}
+.bf__car small{display:block;font:500 15px/1.5 var(--font);color:var(--muted);margin-top:2px}
+
+.rc{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1);overflow:hidden}
+.rc__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--soft)}
+.rc__title{font-size:17px}
+.rc__title span{color:var(--muted);font-weight:500}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:700 13px/1.3 var(--font)}
+.tag svg{width:16px;height:16px}
+.tag--ok{background:var(--blue-soft);color:var(--blue-dk)}
+.tag--guess{background:#fff4d6;color:#7a5200;border:1px dashed #d9a400}
+.rc__body{padding:20px;display:grid;gap:18px}
+@media (min-width:640px){.rc__body{grid-template-columns:200px 1fr;align-items:start}}
+.rc__art{display:grid;justify-items:center;gap:6px;font-size:13px;color:var(--muted);text-align:center}
+.rc__art svg{width:100%;max-width:200px;height:auto}
+.bf-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.spec{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px}
+.spec dt{font-size:13px;color:var(--muted)}
+.spec dd{margin:0;font:800 18px/1.3 var(--font)}
+.spec dd small{display:block;font:500 13px/1.4 var(--font);color:var(--muted)}
+.rc__note{grid-column:1/-1;display:flex;gap:10px;padding:12px 14px;border-radius:var(--r-sm);background:var(--red-soft);color:var(--ink-2);font-size:15px}
+.rc__note svg{color:var(--red);width:20px;height:20px;margin-top:2px}
+.rc__guess{grid-column:1/-1;font-size:14px;color:#7a5200;background:#fffaeb;border-radius:var(--r-sm);padding:10px 14px}
+.rc__brands{grid-column:1/-1;display:grid;gap:8px}
+.rc__brands p{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;border:1.5px solid var(--line-2);border-radius:999px;font-weight:700;font-size:15px;background:#fff}
+.rc__cta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.bf-wa{background:var(--wa);color:#fff;box-shadow:0 6px 16px rgba(18,140,75,.22)}
+.bf-wa:hover{background:#0e7a40;color:#fff}
+
+.bf__demo{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:var(--r-md);background:#fff4d6;color:#5c3e00;font-size:14px;border:1px dashed #d9a400}
+.bf__demo svg{width:20px;height:20px;margin-top:1px}
+</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="alda-wing">
+      <path d="M53 29.5C41 17 22 10.5 3 12.5c14 5.5 28 13.5 47.5 23z"/><path d="M50.5 35.5C37 29 21 26.8 6.5 28.6 19 34.6 32.5 38.6 50 42z"/>
+      <path d="M50 42c-12-2.4-24.5-1.2-37 3 12.5 4.6 25 5.4 38 2.4z"/><path d="M51 47.4c-9.4.8-18 4-25.6 9.4 10.6 1.6 19.6-.6 27.4-5.4z"/>
+    </g></defs></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>    <g id="alda-wing">
+      <path d="M53 29.5C41 17 22 10.5 3 12.5c14 5.5 28 13.5 47.5 23z"/><path d="M50.5 35.5C37 29 21 26.8 6.5 28.6 19 34.6 32.5 38.6 50 42z"/>
+      <path d="M50 42c-12-2.4-24.5-1.2-37 3 12.5 4.6 25 5.4 38 2.4z"/><path d="M51 47.4c-9.4.8-18 4-25.6 9.4 10.6 1.6 19.6-.6 27.4-5.4z"/>
+    </g>
+    <symbol id="mark" viewBox="0 0 120 64">
+      <g fill="var(--alda-wing)"><use href="#alda-wing" transform="translate(1 5) scale(.86)"/><use href="#alda-wing" transform="matrix(-.86 0 0 .86 119 5)"/></g>
+      <g transform="translate(60 36) scale(.9) rotate(-40)" fill="var(--alda-tool2)"><rect x="-2.3" y="-6" width="4.6" height="27" rx="2.3"/><path d="M-11 -17.5h17.5c2.5 0 4.5 2 4.5 4.5v3.5H-11c-1 0-1.5-.6-1.5-1.5v-5c0-.9.6-1.5 1.5-1.5z"/></g>
+      <g transform="translate(60 36) scale(.9) rotate(40)" fill="var(--alda-tool)"><path fill-rule="evenodd" d="M-2.6 -7.2A7.6 7.6 0 0 1-3.2-21.6v6.6h6.4v-6.6A7.6 7.6 0 0 1 2.6-7.2V18.4a2.6 2.6 0 0 1-5.2 0z"/></g></defs></svg>
+<a class="skip" href="#main">მთავარ შინაარსზე გადასვლა</a>
+
+<header class="hd hd--nosearch"><div class="util"><div class="wrap util__in"><nav aria-label="გვერდები"><ul><li><a href="../batteries/index.html">აკუმულატორები</a></li><li><a href="../delivery/index.html">მიწოდება და განვადება</a></li><li><a href="../contact/index.html">კონტაქტი</a></li></ul></nav><p class="util__info"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 6.5h11v10h-11z"></path><path d="M13.5 9.5h4.2l3.3 3.6v3.4h-7.5"></path><circle cx="6.5" cy="17.5" r="1.9"></circle><circle cx="17" cy="17.5" r="1.9"></circle></svg>მიწოდება 24/7</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M8.8 15.2l6.4-6.4"></path><circle cx="9.3" cy="9.3" r="1.2"></circle><circle cx="14.7" cy="14.7" r="1.2"></circle></svg>განვადება 0%</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.1-7-11.4a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"></path><circle cx="12" cy="9.6" r="2.5"></circle></svg>აკაკი წერეთლის გამზირი 59, თბილისი</span></p></div></div><div class="hd__main"><div class="wrap hd__bar"><a class="logo" href="../index.html" aria-label="ალდამოტორსი — მთავარი"><img class="logo__img" src="../assets/logo-h.png" alt="ALDAMOTORS" width="494" height="128"></a><div class="hd__contact"><a class="hd-btn hd-btn--phone" href="tel:+995558111951"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.6l1.6 4.4-2 1.3a11.5 11.5 0 0 0 6 6l1.3-2 4.4 1.6v2.6a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"></path></svg><span class="hd-btn__txt vh">558 11 19 51</span></a><a class="hd-btn hd-btn--wa" href="https://wa.me/995558111951" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.4 11.7a8.4 8.4 0 0 1-12.5 7.4l-4.4 1.3 1.4-4.2a8.4 8.4 0 1 1 15.5-4.5z"></path><path d="M9.1 8.3c-.3 2.8 3.3 6.6 6.4 6.6l.9-1.5-2-1.1-.9.8c-1.2-.5-2.3-1.6-2.8-2.8l.8-.9-1-2.1z"></path></svg><span class="hd-btn__txt vh">WhatsApp</span></a><details class="mnav"><summary class="hd-btn mnav__btn" aria-label="მენიუ"><svg class="i i-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="i i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg></summary><div class="mnav__panel"><p class="mnav__label">გვერდები</p><ul class="mnav__pages"><li><a href="../index.html">მთავარი<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg></a></li><li><a href="../batteries/index.html">აკუმულატორები<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg></a></li><li><a href="../oils/index.html">ძრავის ზეთები<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg></a></li><li><a href="../antifreeze/index.html">ანტიფრიზი და სითხეები<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg></a></li><li><a href="../delivery/index.html">მიწოდება და განვადება<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg></a></li><li><a href="../contact/index.html">კონტაქტი<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg></a></li></ul></div></details></div></div></div><nav class="cbar" aria-label="კატეგორიები"><div class="wrap"><ul><li><a href="../batteries/index.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="12" rx="2"></rect><path d="M7 7.5V5.5h3v2M14 7.5V5.5h3v2M7 13.5h3M15.5 12v3M14 13.5h3"></path></svg>აკუმულატორები</a></li><li><a href="../oils/index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 10l3.5-3.5h6.5a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z"></path><path d="M14 6.5V4h3.5v2.5"></path><path d="M5.5 10V6.5a2 2 0 0 1 2-2H10"></path><path d="M11.5 12c-1.4 1.7-2.1 2.8-2.1 3.7a2.1 2.1 0 0 0 4.2 0c0-.9-.7-2-2.1-3.7z"></path></svg>ზეთები</a></li><li><a href="../antifreeze/index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8v18.4M4 7.4l16 9.2M4 16.6l16-9.2"></path><path d="M9.3 4.3L12 6l2.7-1.7M9.3 19.7L12 18l2.7 1.7M4.9 10.6l2.8-1.4-.1-3.2M19.1 13.4l-2.8 1.4.1 3.2"></path></svg>ანტიფრიზი</a></li></ul></div></nav></header>
+
+<main id="main">
+<div class="wrap">
+  <div class="phead"><nav class="crumbs" aria-label="ნავიგაციის ზოლი"><ol><li><a href="../index.html">მთავარი</a></li><li><a href="../batteries/index.html">აკუმულატორები</a></li><li><span aria-current="page">შერჩევა მანქანით</span></li></ol></nav>
+  <h1>რომელი აკუმულატორი ერგება შენს მანქანას?</h1>
+  <p class="phead__lead">აირჩიე მარკა, მოდელი და გამოშვების წელი. გაჩვენებთ საჭირო ტევადობას, ზომას, პლიუსის მხარეს და ტექნოლოგიას, ხოლო ზუსტ მოდელსა და ფასს WhatsApp-ზე დაგიზუსტებთ.</p></div>
+</div>
+
+<section class="sec sec--tight" aria-label="აკუმულატორის შერჩევა"><div class="wrap">
+  <div class="bf">
+    <form class="bf__form" id="bf-form" autocomplete="off" onsubmit="return false">
+      <h2>შენი მანქანა</h2>
+      <div class="bf__field"><label for="bf-make"><span class="bf__n">1</span>მარკა</label><select id="bf-make"><option value="">აირჩიე მარკა</option></select></div>
+      <div class="bf__field"><label for="bf-model"><span class="bf__n">2</span>მოდელი</label><select id="bf-model" disabled><option value="">ჯერ აირჩიე მარკა</option></select></div>
+      <div class="bf__field"><label for="bf-year"><span class="bf__n">3</span>გამოშვების წელი</label><select id="bf-year" disabled><option value="">ჯერ აირჩიე მოდელი</option></select></div>
+      <button class="bf__reset" type="button" id="bf-reset" hidden>თავიდან დაწყება</button>
+      <p class="bf__help">შენი მანქანა სიაში არ არის? <a id="bf-help-wa" href="https://wa.me/995558111951" target="_blank" rel="noopener">გამოგვიგზავნე ძველი აკუმულატორის ფოტო WhatsApp-ზე</a> ან დაგვირეკე: <a href="tel:+995558111951" class="nowrap">558 11 19 51</a>.</p>
+    </form>
+
+    <div aria-live="polite" id="bf-out">
+      <div class="bf__empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M7 7.5V5.5h3v2M14 7.5V5.5h3v2M7 13.5h3M15.5 12v3M14 13.5h3"/></svg>
+        <strong>აირჩიე მანქანა მარცხნივ</strong>
+        აქ გამოჩნდება, როგორი აკუმულატორი გჭირდება.
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="ft"><div class="wrap"><div class="ft__cols"><div class="ft__brand"><a class="logo" href="../index.html" aria-label="ალდამოტორსი — მთავარი"><img class="logo__img" src="../assets/logo-h.png" alt="ALDAMOTORS" width="494" height="128"></a><p class="ft__title">ალდამოტორსი</p><p class="ft__about">აკუმულატორები, ზეთები და ანტიფრიზი თბილისში. მიწოდება 24/7.</p></div><nav aria-label="საიტის გვერდები"><p class="ft__title">გვერდები</p><ul class="ft__links"><li><a href="../index.html">მთავარი</a></li><li><a href="../batteries/index.html">აკუმულატორები</a></li><li><a href="../oils/index.html">ძრავის ზეთები</a></li><li><a href="../antifreeze/index.html">ანტიფრიზი და სითხეები</a></li><li><a href="../delivery/index.html">მიწოდება და განვადება</a></li><li><a href="../contact/index.html">კონტაქტი</a></li></ul></nav><div><p class="ft__title">კონტაქტი</p><ul class="ft__contact"><li><p><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.1-7-11.4a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"></path><circle cx="12" cy="9.6" r="2.5"></circle></svg>აკაკი წერეთლის გამზირი 59, თბილისი</p></li><li><a href="tel:+995558111951"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.6l1.6 4.4-2 1.3a11.5 11.5 0 0 0 6 6l1.3-2 4.4 1.6v2.6a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"></path></svg>558 11 19 51</a></li><li><a href="https://wa.me/995558111951" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.4 11.7a8.4 8.4 0 0 1-12.5 7.4l-4.4 1.3 1.4-4.2a8.4 8.4 0 1 1 15.5-4.5z"></path><path d="M9.1 8.3c-.3 2.8 3.3 6.6 6.4 6.6l.9-1.5-2-1.1-.9.8c-1.2-.5-2.3-1.6-2.8-2.8l.8-.9-1-2.1z"></path></svg>WhatsApp</a></li><li><a href="https://www.facebook.com/ALDAMOTORSGEORGIA/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><path d="M15.5 8h-1.6a2.2 2.2 0 0 0-2.2 2.2V20.5M9.5 13h5.5"></path></svg>Facebook</a></li></ul></div></div><div class="ft__bottom"><p>© 2026 ალდამოტორსი · შპს ALDA</p></div></div></footer>
+
+<script src="fitment.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DATA = window.ALDA_FITMENT || [], BRANDS = window.ALDA_BRANDS || [];
+  var PHONE = "995558111951";
+  var THIS_YEAR = new Date().getFullYear();
+  // Set to false once the fitment data has been checked against real stock.
+  var SAMPLE_DATA = true;
+
+  var $make = document.getElementById("bf-make"),
+      $model = document.getElementById("bf-model"),
+      $year = document.getElementById("bf-year"),
+      $reset = document.getElementById("bf-reset"),
+      $out = document.getElementById("bf-out"),
+      emptyHTML = $out.innerHTML;
+
+  var TECH = {
+    STD: {name: "სტანდარტული", hint: "ჩვეულებრივი (SFB) აკუმულატორი"},
+    EFB: {name: "EFB", hint: "Start-Stop სისტემისთვის; AGM-იც მოერგება"},
+    AGM: {name: "AGM", hint: "მხოლოდ AGM — სხვა ტიპი სწრაფად დაზიანდება"}
+  };
+  var ICON = {
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>',
+    wa: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 11.7a8.4 8.4 0 0 1-12.5 7.4l-4.4 1.3 1.4-4.2a8.4 8.4 0 1 1 15.5-4.5z"/><path d="M9.1 8.3c-.3 2.8 3.3 6.6 6.4 6.6l.9-1.5-2-1.1-.9.8c-1.2-.5-2.3-1.6-2.8-2.8l.8-.9-1-2.1z"/></svg>',
+    phone: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.6 4.4-2 1.3a11.5 11.5 0 0 0 6 6l1.3-2 4.4 1.6v2.6a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></svg>'
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function uniq(a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); }
+  function opts($sel, placeholder, values, labels) {
+    $sel.innerHTML = '<option value="">' + esc(placeholder) + '</option>' +
+      values.map(function (v, i) { return '<option value="' + esc(v) + '">' + esc(labels ? labels[i] : v) + '</option>'; }).join("");
+  }
+  function lock($sel, text) { opts($sel, text, []); $sel.disabled = true; }
+
+  // --- Cascading selects ---
+  opts($make, "აირჩიე მარკა", uniq(DATA.map(function (r) { return r.make; })).sort());
+
+  function rowsFor(make, model) { return DATA.filter(function (r) { return r.make === make && (!model || r.model === model); }); }
+  function yearsFor(rows) {
+    var ys = [];
+    rows.forEach(function (r) { for (var y = r.from; y <= (r.to || THIS_YEAR); y++) ys.push(y); });
+    return uniq(ys).sort(function (a, b) { return b - a; });
+  }
+
+  function onMake() {
+    var make = $make.value;
+    $reset.hidden = !make;
+    lock($year, "ჯერ აირჩიე მოდელი");
+    if (!make) { lock($model, "ჯერ აირჩიე მარკა"); return show(); }
+    opts($model, "აირჩიე მოდელი", uniq(rowsFor(make).map(function (r) { return r.model; })).sort());
+    $model.disabled = false;
+    show();
+  }
+  function onModel() {
+    var model = $model.value;
+    if (!model) { lock($year, "ჯერ აირჩიე მოდელი"); return show(); }
+    opts($year, "აირჩიე წელი", yearsFor(rowsFor($make.value, model)));
+    $year.disabled = false;
+    show();
+  }
+  function onYear() { show(); }
+
+  $make.addEventListener("change", function () { onMake(); save(); if ($make.value) $model.focus(); });
+  $model.addEventListener("change", function () { onModel(); save(); if ($model.value) $year.focus(); });
+  $year.addEventListener("change", function () { onYear(); save(); });
+  $reset.addEventListener("click", function () { $make.value = ""; onMake(); save(); $make.focus(); });
+
+  // --- Shareable URL: ?make=Toyota&model=Camry&year=2015 ---
+  function save() {
+    var p = new URLSearchParams();
+    if ($make.value) p.set("make", $make.value);
+    if ($model.value) p.set("model", $model.value);
+    if ($year.value) p.set("year", $year.value);
+    var q = p.toString();
+    try { history.replaceState(null, "", q ? "?" + q : location.pathname); } catch (e) {}
+  }
+  function load() {
+    var p = new URLSearchParams(location.search);
+    function pick($sel, v) { if (v && [].some.call($sel.options, function (o) { return o.value === v; })) { $sel.value = v; return true; } }
+    if (pick($make, p.get("make"))) { onMake(); if (pick($model, p.get("model"))) { onModel(); if (pick($year, p.get("year"))) onYear(); } }
+  }
+
+  // --- Results ---
+  function brandsFor(r) {
+    var ok = {STD: ["STD", "EFB", "AGM"], EFB: ["EFB", "AGM"], AGM: ["AGM"]}[r.tech];
+    return BRANDS.filter(function (b) {
+      var techOk = b.tech.some(function (t) { return ok.indexOf(t) > -1; });
+      var ahOk = b.ah[0] <= r.ah[1] + 5 && b.ah[1] >= r.ah[0] - 5;
+      return techOk && ahOk;
+    }).map(function (b) { return b.name; });
+  }
+
+  function batteryArt(r) {
+    // Simple drawing: plus terminal on the side the car needs.
+    var plusX = r.plus === "R" ? 150 : 50, minusX = r.plus === "R" ? 50 : 150;
+    return '<svg viewBox="0 0 200 130" role="img" aria-label="' + (r.plus === "R" ? "პლიუსი მარჯვნივ" : "პლიუსი მარცხნივ") + '">' +
+      '<rect x="34" y="14" width="32" height="14" rx="3" fill="' + (minusX === 50 ? "#1f4fa8" : "#d6262f") + '"/>' +
+      '<rect x="134" y="14" width="32" height="14" rx="3" fill="' + (plusX === 150 ? "#d6262f" : "#1f4fa8") + '"/>' +
+      '<rect x="10" y="26" width="180" height="96" rx="10" fill="#2a2e36"/>' +
+      '<rect x="10" y="26" width="180" height="22" rx="10" fill="#15171b"/>' +
+      '<text x="' + plusX + '" y="94" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-weight="900" font-size="38">+</text>' +
+      '<text x="' + minusX + '" y="92" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-weight="900" font-size="38">−</text>' +
+      '<text x="100" y="112" text-anchor="middle" fill="#9aa1ad" font-family="Figtree,sans-serif" font-weight="700" font-size="12">' + esc(r.size) + '</text>' +
+      '</svg>';
+  }
+
+  function waLink(text) { return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text); }
+
+  function card(r, year) {
+    var ah = r.ah[0] === r.ah[1] ? r.ah[0] + " Ah" : r.ah[0] + "–" + r.ah[1] + " Ah";
+    var plusTxt = r.plus === "R" ? "მარჯვნივ" : "მარცხნივ";
+    var title = esc(r.make + " " + r.model) + (r.gen ? ' <span>· ' + esc(r.gen) + '</span>' : "") + (r.engine ? ' <span>· ' + esc(r.engine) + '</span>' : "");
+    var years = r.from + "–" + (r.to || "დღემდე");
+    var guess = r.conf !== "typ";
+    var brands = brandsFor(r);
+    var msg = "გამარჯობა! მჭირდება აკუმულატორი: " + r.make + " " + r.model + (r.engine ? " (" + r.engine + ")" : "") + ", " + year + " წელი. " +
+      "საიტზე მეწერა: " + ah + ", " + r.size + ", პლიუსი " + plusTxt + ", " + TECH[r.tech].name + ". რა გაქვთ და რა ღირს?";
+
+    return '<article class="rc">' +
+      '<div class="rc__top"><h3 class="rc__title">' + title + ' <span>(' + years + ')</span></h3>' +
+        (guess ? '<span class="tag tag--guess">' + ICON.warn + 'ვარაუდი — დასაზუსტებელია</span>'
+               : '<span class="tag tag--ok">' + ICON.ok + 'ტიპური ზომა</span>') + '</div>' +
+      '<div class="rc__body">' +
+        '<div class="rc__art">' + batteryArt(r) + '<span>კლემები შენკენ რომ იყოს</span></div>' +
+        '<dl class="bf-specs">' +
+          '<div class="spec"><dt>ტევადობა</dt><dd>' + ah + '</dd></div>' +
+          '<div class="spec"><dt>ცივი გაშვების დენი</dt><dd>' + r.en + ' A <small>მინიმუმ, EN</small></dd></div>' +
+          '<div class="spec"><dt>ზომა</dt><dd>' + esc(r.size) + '<small>' + esc(r.dims) + ' მმ</small></dd></div>' +
+          '<div class="spec"><dt>პლიუსის მხარე</dt><dd>' + plusTxt + '</dd></div>' +
+          '<div class="spec"><dt>ტექნოლოგია</dt><dd>' + TECH[r.tech].name + '<small>' + TECH[r.tech].hint + '</small></dd></div>' +
+        '</dl>' +
+        (r.note ? '<p class="rc__note">' + ICON.info + '<span>' + esc(r.note) + '</span></p>' : "") +
+        (guess ? '<p class="rc__guess">ამ მანქანის მონაცემები ჯერ არ შეგვიმოწმებია. შეადარე ძველი აკუმულატორის ეტიკეტს ან გამოგვიგზავნე მისი ფოტო.</p>' : "") +
+        (brands.length ? '<div class="rc__brands"><p>შესაფერისი ბრენდები ჩვენთან:</p><div class="chips">' +
+          brands.map(function (b) { return '<span class="chip">' + esc(b) + '</span>'; }).join("") + '</div></div>' : "") +
+        '<div class="rc__cta">' +
+          '<a class="btn bf-wa" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + ICON.wa + 'ფასი და მარაგი WhatsApp-ზე</a>' +
+          '<a class="btn btn--line" href="tel:+' + PHONE + '">' + ICON.phone + 'დარეკე</a>' +
+        '</div>' +
+      '</div></article>';
+  }
+
+  function show() {
+    var make = $make.value, model = $model.value, year = +$year.value;
+    if (!make || !model || !year) { $out.innerHTML = emptyHTML; return; }
+    var rows = rowsFor(make, model).filter(function (r) { return year >= r.from && year <= (r.to || THIS_YEAR); });
+    $out.innerHTML = '<div class="bf__results">' +
+      "" +
+      '<h2 class="bf__car">' + esc(make + " " + model + ", " + year) +
+        (rows.length > 1 ? '<small>ამ წელს რამდენიმე ვერსია იყო — აირჩიე შენი.</small>' : "") + '</h2>' +
+      rows.map(function (r) { return card(r, year); }).join("") +
+      '</div>';
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

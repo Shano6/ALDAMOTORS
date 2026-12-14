@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ka" class="js">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>აკუმულატორების კატალოგი — ალდამოტორსი</title>
+<meta name="claude:search" content="Battery catalog page for a Georgian car battery shop's website, in Georgian. Shoppers filter batteries by brand, technology, capacity, cold cranking amps, size, terminal side, price and stock, then order on WhatsApp. White online-shop look with red accents, a filter sidebar and product cards.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#d6262f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Noto+Sans+Georgian:wght@400..800&display=swap">
+<style>
+/* VOICE: the shop's own site, a calm online store in Georgian.
+   IDEA: the catalogue the site design (.shop/.flt/.pcard), filled in.
+   PICTURE: the product grid itself, each card with a drawn battery.
+   COLOUR and TYPE: the site's tokens (red #d6262f, blue #1f4fa8), Figtree + Noto Sans Georgian.
+   LAYOUT: filters left from 1024px, a drawer button on phones. */
+
+/* ---- Site tokens and base (copied from the site's style.css) ---- */
+:root{
+  --ink:#15171b; --ink-2:#2a2e36; --muted:#5b616e; --line:#e3e6eb; --line-2:#d2d7df;
+  --bg:#fff; --soft:#f4f5f7; --soft-2:#eceff3;
+  --red:#d6262f; --red-dk:#b51d26; --red-soft:#fdecec;
+  --blue:#1f4fa8; --blue-dk:#173f8a; --blue-soft:#eaf0fb;
+  --wa:#128c4b;
+  --r-lg:16px; --r-md:12px; --r-sm:10px;
+  --sh-1:0 1px 2px rgba(21,23,27,.05),0 2px 10px rgba(21,23,27,.05);
+  --sh-2:0 2px 6px rgba(21,23,27,.06),0 14px 34px rgba(21,23,27,.09);
+  --font:"Figtree","Noto Sans Georgian",system-ui,sans-serif;
+  --gut:16px; --studio:radial-gradient(130% 100% at 50% 28%,#fff 0%,#f6f7f9 48%,#eaedf1 100%);
+  --alda-wing:#1f4fa8; --alda-tool:#d6262f; --alda-tool2:#1f4fa8;
+  color-scheme:light;
+}
+@media (min-width:768px){:root{--gut:32px}}
+@media (min-width:1024px){:root{--gut:40px}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.24;text-wrap:balance}
+p,ul,ol,dl,dd,figure,fieldset{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--blue);text-underline-offset:3px}
+svg{flex:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1240px,100% - 2 * var(--gut));margin-inline:auto}
+[hidden]{display:none!important}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vh,.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.todo{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:1.5px dashed #b9c0ca;border-radius:8px;background:#fafbfc;color:var(--muted);font-weight:500;font-size:.94em;line-height:1.5}
+.alda-mark{display:block;width:var(--mark-w,48px);height:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:12px;border:1.5px solid transparent;font:700 16px/1.25 var(--font);text-decoration:none;text-align:center;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,transform .15s}
+.btn .i{width:20px;height:20px;stroke-width:2}
+.btn--lg{min-height:54px;padding:12px 24px}
+.btn--line{background:#fff;color:var(--ink);border-color:var(--line-2)}
+.btn--line:hover{border-color:var(--ink)}
+.btn--wa{background:#fff;color:var(--ink);border-color:var(--line-2)}
+.btn--wa .i{color:var(--wa)}
+.btn--wa:hover{border-color:var(--wa);background:#f1faf5}
+.btn--call .i{color:var(--red)}
+.btn:active{transform:translateY(1px)}
+
+/* Header */
+.hd{position:relative;z-index:40;background:#fff;box-shadow:0 1px 0 var(--line)}
+.util{display:none;background:var(--soft);border-bottom:1px solid var(--line);font-size:14px}
+@media (min-width:1024px){.util{display:block}}
+.util__in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+.util ul{display:flex;gap:4px;margin-left:-10px}
+.util a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;color:var(--ink-2);text-decoration:none;font-weight:500}
+.util a:hover{color:var(--red)}
+.util a[aria-current]{color:var(--red);font-weight:700}
+.util__info{display:none;align-items:center;gap:18px;color:var(--muted);white-space:nowrap}
+@media (min-width:1280px){.util__info{display:flex}}
+.util__info span{display:inline-flex;align-items:center;gap:6px}
+.util__info .i{width:16px;height:16px;color:var(--blue)}
+.hd__main{position:relative}
+.hd__bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 12px}
+@media (min-width:1024px){.hd__bar{padding:14px 0}}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:48px;color:var(--ink);text-decoration:none;border-radius:8px}
+.logo .alda-mark{--mark-w:52px}
+.logo__txt{display:flex;flex-direction:column;gap:3px;padding-right:3px}
+.logo__name{display:inline-block;transform:skewX(-9deg);font:900 19px/1 "Figtree",sans-serif;letter-spacing:.01em;color:var(--red)}
+.logo__ka{font:600 11.5px/1.2 var(--font);color:var(--muted);letter-spacing:.02em}
+@media (min-width:768px){.logo .alda-mark{--mark-w:60px}.logo__name{font-size:22px}.logo__ka{font-size:12.5px}}
+.hd__contact{display:flex;align-items:center;gap:8px}
+.hd-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:46px;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line-2);background:#fff;color:var(--ink);text-decoration:none;font:700 15px/1 var(--font);white-space:nowrap;cursor:pointer}
+.hd-btn:hover{border-color:var(--ink)}
+.hd-btn--phone .i{color:var(--red)}
+.hd-btn--wa .i{color:var(--wa)}
+@media (max-width:767.98px){.hd-btn{padding:0}}
+@media (min-width:768px){.hd-btn__txt{position:static!important;width:auto;height:auto;overflow:visible;clip:auto}.hd-btn{padding:0 16px}.hd-btn--phone{border-color:transparent;padding:0 8px;font-size:17px}}
+.cbar{display:none;border-top:1px solid var(--line);background:#fff}
+@media (min-width:1024px){.cbar{display:block}}
+.cbar ul{display:flex;gap:2px;margin-left:-12px}
+.cbar a{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 14px;color:var(--ink);text-decoration:none;font:600 15px/1.3 var(--font);white-space:nowrap;border-radius:10px}
+.cbar a .i{width:22px;height:22px;color:var(--muted);stroke-width:1.7}
+.cbar a:hover{color:var(--red);background:var(--soft)}
+.cbar a[aria-current],.cbar a[aria-current] .i{color:var(--red)}
+.cbar a[aria-current]::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--red)}
+
+/* Page head */
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;font-size:14px;color:var(--muted)}
+.crumbs li{display:inline-flex;align-items:center}
+.crumbs li+li::before{content:"›";margin:0 8px;opacity:.7}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--blue);text-decoration:underline}
+.crumbs [aria-current]{color:var(--ink);font-weight:600}
+.phead{padding:8px 0 22px}
+.phead h1{margin-top:6px;font-size:clamp(28px,2.4vw + 18px,46px);line-height:1.18}
+.phead__lead{margin-top:12px;max-width:720px;color:var(--muted);font-size:17px;line-height:1.6}
+.phead .todo{margin-top:14px}
+@media (min-width:768px){.phead{padding:12px 0 30px}.phead__lead{font-size:18px}}
+
+/* Catalogue (layout from the site's drafted .shop rules) */
+.shop{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;padding-bottom:64px}
+@media (min-width:1024px){.shop{grid-template-columns:minmax(0,272px) minmax(0,1fr);gap:0 32px}.shop .flt{grid-column:1;grid-row:1 / span 2;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}.shop .lbar{grid-column:2;grid-row:1}.shop__main{grid-column:2;grid-row:2}}
+.flt-toggle{display:inline-flex}
+@media (min-width:1024px){.flt-toggle{display:none}}
+.flt{border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--sh-1)}
+.js .flt.is-closed{display:none}
+@media (min-width:1024px){.js .flt.is-closed{display:block}}
+.flt__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 8px;padding:8px 16px 8px 20px;border-bottom:1px solid var(--line)}
+.flt__title{display:flex;align-items:center;gap:6px;font-size:16px}
+.flt__title .i{color:var(--blue)}
+.flt__reset{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;color:var(--blue);font-weight:600;font-size:13.5px;cursor:pointer}
+.flt__reset:hover{text-decoration:underline}
+.fgroup{padding:12px 20px 14px;border:0;border-top:1px solid var(--line);min-width:0}
+.fgroup:first-of-type{border-top:0}
+.fgroup legend{float:left;width:100%;padding:0;margin-bottom:4px;font-weight:700;font-size:15px}
+.fgroup ul{clear:both}
+.fgroup__hint{clear:both;color:var(--muted);font-size:13.5px;line-height:1.45;margin-bottom:4px}
+.check{position:relative;display:flex;align-items:center;gap:12px;min-height:42px;cursor:pointer;font-size:15px}
+.check input{position:absolute;opacity:0;width:22px;height:22px;margin:0;left:0;cursor:pointer}
+.check__box{display:grid;place-items:center;flex:none;width:22px;height:22px;border:1.5px solid #9aa1ad;border-radius:6px;background:#fff;transition:background-color .15s,border-color .15s}
+.check__box .i{width:14px;height:14px;stroke:#fff;stroke-width:3;opacity:0}
+.check input:checked+.check__box{background:var(--ink);border-color:var(--ink)}
+.check input:checked+.check__box .i{opacity:1}
+.check input:focus-visible+.check__box{outline:3px solid var(--blue);outline-offset:2px}
+.check:hover .check__box{border-color:var(--ink)}
+.check__txt{flex:1;min-width:0}
+.check__txt small{color:var(--muted);font-size:13px}
+.check__n{color:var(--muted);font:500 13.5px/1 "Figtree",sans-serif;font-variant-numeric:tabular-nums}
+.check.is-zero{opacity:.45}
+.range{clear:both;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.range input,.fsel{width:100%;min-height:44px;padding:0 12px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;font-size:16px;font-family:"Figtree",sans-serif}
+.range input:focus-visible,.fsel:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.fsel{clear:both;display:block;cursor:pointer}
+.lbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+@media (min-width:1024px){.lbar{margin-bottom:14px}}
+.lbar__count{font-weight:700;font-size:16px}
+.lbar__count span{font-family:"Figtree",sans-serif}
+.lbar__tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sort{position:relative;display:inline-flex;align-items:center;min-height:44px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff}
+.sort label{padding-left:14px;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.sort select{appearance:none;-webkit-appearance:none;min-height:42px;padding:0 38px 0 6px;border:0;background:transparent;font-weight:700;font-size:15px;cursor:pointer;border-radius:10px}
+.sort .i{position:absolute;right:12px;width:16px;height:16px;pointer-events:none;color:var(--muted)}
+.sort:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.sort select:focus-visible{outline:none}
+.flt-n{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--red);color:#fff;font:800 12px/1 "Figtree",sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 8px 4px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--soft);font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip .i{width:14px;height:14px;stroke-width:2.4}
+.empty{padding:40px 24px;border:2px dashed var(--line-2);border-radius:var(--r-lg);color:var(--muted);text-align:center}
+.empty .btn{margin-top:14px}
+
+/* Product cards (the site's .pcard) */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.pcard{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-areas:"pic body" "act act";gap:0 14px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--sh-1);transition:box-shadow .2s,border-color .2s}
+.pcard:hover{border-color:var(--line-2);box-shadow:var(--sh-2)}
+.pic{position:relative;display:block;overflow:hidden;border-radius:var(--r-md);background:var(--studio)}
+.pic>svg{display:block;width:100%;height:100%;transition:transform .35s}
+.pcard__pic{grid-area:pic;align-self:start;aspect-ratio:1}
+.pcard__body{grid-area:body;min-width:0}
+.pcard__brand{color:var(--muted);font:800 13px/1.3 "Figtree",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pcard__title{margin-top:2px;font-size:17px;line-height:1.3;font-family:"Figtree","Noto Sans Georgian",sans-serif}
+.pcard__spec{margin-top:6px;font:800 18px/1.25 "Figtree",sans-serif;font-variant-numeric:tabular-nums}
+.pcard__meta{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.45}
+.pcard__meta li{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pcard__meta .i{width:15px;height:15px;color:var(--blue);stroke-width:2}
+.pcard__tag{display:inline-flex;margin:0 0 6px;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font:600 12.5px/1.4 var(--font)}
+.pcard__tag--agm{background:#efeafd;color:#4b2fb0}
+.pcard__tag--efb{background:#fff1e3;color:#9a4a00}
+.pcard__tag--sfb{background:#e8f6ee;color:#11683a}
+.pcard__buy{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-top:10px}
+.price{font:800 22px/1.1 "Figtree",sans-serif;white-space:nowrap}
+.stock{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.stock::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.stock--in{color:var(--wa)}
+.stock--low{color:#b25e00}
+.stock--order{color:var(--muted)}
+.pcard__act{grid-area:act;display:flex;gap:8px;margin-top:12px}
+.pcard__act .btn{flex:1 1 auto;min-height:44px;padding:8px 12px;font-size:15px;border-radius:10px;white-space:nowrap;gap:8px}
+@media (min-width:600px){
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .pcard{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "body" "act";grid-template-rows:auto 1fr auto;padding:12px 12px 14px}
+  .pcard__pic{aspect-ratio:4 / 3;margin-bottom:14px}
+  .pcard__body{padding:0 4px}
+  .pcard__tag{position:absolute;top:22px;left:22px;margin:0;background:#fff;box-shadow:var(--sh-1)}
+  .pcard__tag--agm,.pcard__tag--efb,.pcard__tag--sfb{background:#fff}
+  .pcard:hover .pic svg{transform:scale(1.03)}
+}
+@media (min-width:1280px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+@media (prefers-reduced-motion:reduce){.pic>svg{transition:none}.pcard:hover .pic svg{transform:none}}
+
+/* Help band */
+.help{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center;margin-top:28px;padding:22px;border-radius:var(--r-lg);background:linear-gradient(120deg,#15171b 0%,#272c36 100%);color:#fff}
+.help__ico{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.1)}
+.help__ico .i{width:26px;height:26px;stroke-width:1.8}
+.help__title{font-size:20px;line-height:1.3}
+.help__text{margin-top:4px;color:#c9ced6;font-size:15.5px}
+.help__btns{display:flex;flex-wrap:wrap;gap:10px}
+.help__btns .btn{flex:1 1 180px}
+.help .btn--line{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.help .btn--line:hover{border-color:#fff}
+.help .btn--line .i{color:#ff8a8f}
+.help .btn--wa{background:#fff;border-color:#fff}
+@media (min-width:768px){.help{grid-template-columns:auto minmax(0,1fr);padding:24px 28px;gap:20px}.help__btns{grid-column:1 / -1}.help__btns .btn{flex:0 1 auto}}
+@media (min-width:1280px){.help{grid-template-columns:auto minmax(0,1fr) auto}.help__btns{grid-column:auto}}
+
+/* Footer */
+.ft{padding:48px 0 24px;background:var(--soft);border-top:1px solid var(--line);color:var(--muted);font-size:15px;line-height:1.6}
+.ft__cols{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:768px){.ft__cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.ft__cols{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr);gap:48px}}
+.ft__brand .logo{margin-bottom:12px}
+.ft__title{margin-bottom:8px;color:var(--ink);font-size:16px;font-weight:700}
+.ft__links a,.ft__contact a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink-2);text-decoration:none;font-weight:500}
+.ft__links a:hover,.ft__contact a:hover{color:var(--blue);text-decoration:underline}
+.ft__contact li{display:flex;align-items:center;gap:8px}
+.ft__contact .i{width:18px;height:18px;color:var(--blue)}
+.ft__contact p{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink-2)}
+.ft__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:32px;padding-top:12px;border-top:1px solid var(--line-2);font-size:14px}
+.logo__img{display:block;width:auto;height:50px}
+@media (max-width:767.98px){.logo__img{height:40px}}
+.ft__brand .logo__img{height:56px}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="alda-wing">
+      <path d="M53 29.5C41 17 22 10.5 3 12.5c14 5.5 28 13.5 47.5 23z"/><path d="M50.5 35.5C37 29 21 26.8 6.5 28.6 19 34.6 32.5 38.6 50 42z"/>
+      <path d="M50 42c-12-2.4-24.5-1.2-37 3 12.5 4.6 25 5.4 38 2.4z"/><path d="M51 47.4c-9.4.8-18 4-25.6 9.4 10.6 1.6 19.6-.6 27.4-5.4z"/>
+    </g>
+    <symbol id="mark" viewBox="0 0 120 64">
+      <g fill="var(--alda-wing)"><use href="#alda-wing" transform="translate(1 5) scale(.86)"/><use href="#alda-wing" transform="matrix(-.86 0 0 .86 119 5)"/></g>
+      <g transform="translate(60 36) scale(.9) rotate(-40)" fill="var(--alda-tool2)"><rect x="-2.3" y="-6" width="4.6" height="27" rx="2.3"/><path d="M-11 -17.5h17.5c2.5 0 4.5 2 4.5 4.5v3.5H-11c-1 0-1.5-.6-1.5-1.5v-5c0-.9.6-1.5 1.5-1.5z"/></g>
+      <g transform="translate(60 36) scale(.9) rotate(40)" fill="var(--alda-tool)"><path fill-rule="evenodd" d="M-2.6 -7.2A7.6 7.6 0 0 1-3.2-21.6v6.6h6.4v-6.6A7.6 7.6 0 0 1 2.6-7.2V18.4a2.6 2.6 0 0 1-5.2 0z"/></g>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.6 4.4-2 1.3a11.5 11.5 0 0 0 6 6l1.3-2 4.4 1.6v2.6a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.4 11.7a8.4 8.4 0 0 1-12.5 7.4l-4.4 1.3 1.4-4.2a8.4 8.4 0 1 1 15.5-4.5z"/><path d="M9.1 8.3c-.3 2.8 3.3 6.6 6.4 6.6l.9-1.5-2-1.1-.9.8c-1.2-.5-2.3-1.6-2.8-2.8l.8-.9-1-2.1z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.4a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="12" rx="1.5"/><path d="M3.5 10.5h17"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
+    <symbol id="i-bat" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M7 7.5V5.5h3v2M14 7.5V5.5h3v2M7 13.5h3M15.5 12v3M14 13.5h3"/></symbol>
+  </defs>
+</svg>
+
+<header class="hd">
+  <div class="util"><div class="wrap util__in">
+    <nav aria-label="გვერდები"><ul>
+      <li><a href="index.html" aria-current="page">აკუმულატორები</a></li>
+      <li><a href="../delivery/index.html">მიწოდება და განვადება</a></li>
+      <li><a href="../contact/index.html">კონტაქტი</a></li>
+    </ul></nav>
+    <p class="util__info"><span>მიწოდება 24/7</span><span>განვადება 0%</span><span><svg class="i"><use href="#i-pin"/></svg>აკაკი წერეთლის გამზირი 59, თბილისი</span></p>
+  </div></div>
+  <div class="hd__main"><div class="wrap hd__bar">
+    <a class="logo" href="../index.html" aria-label="ალდამოტორსი — მთავარი"><img class="logo__img" src="../assets/logo-h.png" alt="ALDAMOTORS" width="494" height="128"></a>
+    <div class="hd__contact">
+      <a class="hd-btn hd-btn--phone" href="tel:+995558111951"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span class="hd-btn__txt vh">558 11 19 51</span></a>
+      <a class="hd-btn hd-btn--wa" href="https://wa.me/995558111951" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="hd-btn__txt vh">WhatsApp</span></a>
+    </div>
+  </div></div>
+  <nav class="cbar" aria-label="კატეგორიები"><div class="wrap"><ul>
+    <li><a href="index.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-bat"/></svg>აკუმულატორები</a></li>
+    <li><a href="../oils/index.html">ზეთები</a></li>
+    <li><a href="../antifreeze/index.html">ანტიფრიზი</a></li>
+  </ul></div></nav>
+</header>
+
+<main id="main" class="wrap">
+  <div class="phead">
+    <nav class="crumbs" aria-label="ნავიგაციის ზოლი"><ol><li><a href="../index.html">მთავარი</a></li><li><a href="index.html">აკუმულატორები</a></li><li><span aria-current="page">კატალოგი</span></li></ol></nav>
+    <h1>აკუმულატორების კატალოგი</h1>
+    <p class="phead__lead">აირჩიე ბრენდი, ტევადობა, ზომა და პლიუსის მხარე. ფასსა და მარაგს WhatsApp-ზე ან ტელეფონით დაგიზუსტებთ, მოგიტანთ 24/7.</p>
+  </div>
+
+  <div class="shop">
+    <form class="flt is-closed" id="flt" aria-label="ფილტრები" onsubmit="return false">
+      <div class="flt__head">
+        <h2 class="flt__title"><svg class="i" aria-hidden="true"><use href="#i-filter"/></svg>ფილტრები</h2>
+        <button class="flt__reset" type="reset" id="reset">გასუფთავება</button>
+      </div>
+      <fieldset class="fgroup"><legend>მარაგი</legend>
+        <ul><li><label class="check"><input type="checkbox" name="instock" value="1"><span class="check__box"><svg class="i"><use href="#i-check"/></svg></span><span class="check__txt">მხოლოდ მარაგში არსებული</span></label></li></ul>
+      </fieldset>
+      <fieldset class="fgroup"><legend>ბრენდი</legend><ul id="f-brand"></ul></fieldset>
+      <fieldset class="fgroup"><legend>ტექნოლოგია</legend>
+        <p class="fgroup__hint">Start-Stop სისტემიან მანქანას EFB ან AGM სჭირდება.</p>
+        <ul id="f-type"></ul></fieldset>
+      <fieldset class="fgroup"><legend>ტევადობა (Ah)</legend><ul id="f-ah"></ul></fieldset>
+      <fieldset class="fgroup"><legend><label for="f-cca">ცივი გაშვების დენი (A, EN)</label></legend>
+        <select class="fsel" id="f-cca" name="cca">
+          <option value="0">ნებისმიერი</option><option value="400">400 A და მეტი</option><option value="500">500 A და მეტი</option>
+          <option value="600">600 A და მეტი</option><option value="700">700 A და მეტი</option><option value="800">800 A და მეტი</option>
+        </select></fieldset>
+      <fieldset class="fgroup"><legend>პლიუსის მხარე</legend><ul id="f-pol"></ul></fieldset>
+      <fieldset class="fgroup" style="display:none" aria-hidden="true"><legend>ზომა</legend><ul id="f-size"></ul></fieldset>
+      <fieldset class="fgroup"><legend>ფასი (₾)</legend>
+        <div class="range">
+          <input type="number" inputmode="numeric" min="0" step="10" name="pmin" id="pmin" aria-label="მინიმალური ფასი" placeholder="დან">
+          <span aria-hidden="true">–</span>
+          <input type="number" inputmode="numeric" min="0" step="10" name="pmax" id="pmax" aria-label="მაქსიმალური ფასი" placeholder="მდე">
+        </div></fieldset>
+    </form>
+
+    <div class="lbar">
+      <p class="lbar__count" aria-live="polite">ნაპოვნია <span id="count">0</span> აკუმულატორი</p>
+      <div class="lbar__tools">
+        <button class="btn btn--line flt-toggle" type="button" id="ftoggle" aria-controls="flt" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-filter"/></svg>ფილტრები<span class="flt-n" id="fn" hidden>0</span></button>
+        <div class="sort"><label for="sort">დალაგება:</label>
+          <select id="sort"><option value="pop">პოპულარული</option><option value="pa">ჯერ იაფი</option><option value="pd">ჯერ ძვირი</option></select>
+          <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></div>
+      </div>
+    </div>
+
+    <div class="shop__main">
+      <div class="chips" id="chips"></div>
+      <ul class="pgrid" id="grid"></ul>
+      <div class="empty" id="empty" hidden>
+        <p>ასეთი აკუმულატორი ვერ მოიძებნა. შეცვალე ფილტრები ან დაგვირეკე, შეგირჩევთ.</p>
+        <button class="btn btn--line" type="button" id="reset2">ფილტრების გასუფთავება</button>
+      </div>
+      <div class="help">
+        <span class="help__ico" aria-hidden="true"><svg class="i"><use href="#i-bat"/></svg></span>
+        <div><h2 class="help__title">ვერ პოულობ? დაგვირეკე, შეგირჩევთ</h2><p class="help__text">გამოგვიგზავნე ძველი აკუმულატორის ფოტო WhatsApp-ზე და გეტყვით, რომელი მოერგება.</p></div>
+        <div class="help__btns">
+          <a class="btn btn--line btn--call btn--lg" href="tel:+995558111951"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>დარეკე: 558 11 19 51</a>
+          <a class="btn btn--wa btn--lg" href="https://wa.me/995558111951" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div class="ft__cols">
+    <div class="ft__brand"><a class="logo" href="../index.html" aria-label="ალდამოტორსი — მთავარი"><img class="logo__img" src="../assets/logo-h.png" alt="ALDAMOTORS" width="494" height="128"></a>
+      <p>აკუმულატორები, ზეთები და ანტიფრიზი თბილისში. მიწოდება 24/7.</p></div>
+    <nav aria-label="საიტის გვერდები"><p class="ft__title">გვერდები</p><ul class="ft__links"><li><a href="../index.html">მთავარი</a></li><li><a href="index.html">აკუმულატორები</a></li><li><a href="../oils/index.html">ძრავის ზეთები</a></li><li><a href="../antifreeze/index.html">ანტიფრიზი და სითხეები</a></li><li><a href="../delivery/index.html">მიწოდება და განვადება</a></li><li><a href="../contact/index.html">კონტაქტი</a></li></ul></nav>
+    <div><p class="ft__title">კონტაქტი</p><ul class="ft__contact">
+      <li><p><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>აკაკი წერეთლის გამზირი 59, თბილისი</p></li>
+      <li><a href="tel:+995558111951"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>558 11 19 51</a></li>
+      <li><a href="https://wa.me/995558111951" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></li>
+    </ul></div>
+  </div>
+  <div class="ft__bottom"><p>© 2026 ალდამოტორსი · შპს ALDA</p></div>
+</div></footer>
+
+<script>
+{
+/* SAMPLE DATA. Every model, price and stock level below is a placeholder until the shop sends its real list.
+   pol: "R" = plus on the right (European "0"), "L" = plus on the left (European "1").
+   stock: "in" in stock, "low" few left, "order" brought in on request. */
+const DATA = [
+  {b:"VARTA",m:"Black Dynamic C14",ah:56,cca:480,t:"std",s:"242×175×175",p:"R",pr:205,st:"in",pop:9},
+  {b:"VARTA",m:"Blue Dynamic D24",ah:60,cca:540,t:"std",s:"242×175×175",p:"R",pr:235,st:"in",pop:10},
+  {b:"VARTA",m:"Blue Dynamic E11",ah:74,cca:680,t:"std",s:"278×175×190",p:"R",pr:285,st:"in",pop:8},
+  {b:"VARTA",m:"Blue Dynamic EFB E46",ah:70,cca:760,t:"efb",s:"278×175×190",p:"R",pr:390,st:"in",pop:7},
+  {b:"VARTA",m:"Silver Dynamic AGM E39",ah:70,cca:760,t:"agm",s:"278×175×190",p:"R",pr:520,st:"low",pop:7},
+  {b:"VARTA",m:"Silver Dynamic AGM F21",ah:80,cca:800,t:"agm",s:"315×175×190",p:"R",pr:590,st:"order",pop:4},
+  {b:"VARTA",m:"Blue Dynamic B33 (Asia)",ah:45,cca:330,t:"std",s:"238×129×227",p:"L",pr:190,st:"low",pop:5},
+  {b:"Mutlu",m:"SFB 60",ah:60,cca:540,t:"sfb",s:"242×175×175",p:"R",pr:185,st:"in",pop:9},
+  {b:"Mutlu",m:"SFB 60 L",ah:60,cca:540,t:"sfb",s:"242×175×175",p:"L",pr:185,st:"low",pop:5},
+  {b:"Mutlu",m:"SFB 75",ah:75,cca:750,t:"sfb",s:"278×175×190",p:"R",pr:235,st:"in",pop:8},
+  {b:"Mutlu",m:"SFB 100",ah:100,cca:850,t:"sfb",s:"353×175×190",p:"R",pr:330,st:"in",pop:6},
+  {b:"Mutlu",m:"EFB 70",ah:70,cca:680,t:"efb",s:"278×175×175",p:"R",pr:325,st:"order",pop:4},
+  {b:"Povver",m:"SFB 44",ah:44,cca:400,t:"sfb",s:"207×175×175",p:"R",pr:140,st:"in",pop:6},
+  {b:"Povver",m:"SFB 60",ah:60,cca:540,t:"sfb",s:"242×175×175",p:"R",pr:170,st:"in",pop:8},
+  {b:"Povver",m:"SFB 75",ah:75,cca:720,t:"sfb",s:"278×175×190",p:"R",pr:215,st:"in",pop:7},
+  {b:"Povver",m:"EFB 70",ah:70,cca:680,t:"efb",s:"278×175×190",p:"R",pr:290,st:"low",pop:6},
+  {b:"Povver",m:"SFB 75 Asia",ah:75,cca:640,t:"sfb",s:"260×173×225",p:"L",pr:220,st:"in",pop:5},
+  {b:"Energizer",m:"Premium 60",ah:60,cca:540,t:"std",s:"242×175×175",p:"R",pr:215,st:"in",pop:6},
+  {b:"Energizer",m:"Premium 77",ah:77,cca:780,t:"std",s:"278×175×190",p:"R",pr:280,st:"low",pop:5},
+  {b:"Energizer",m:"EFB 65",ah:65,cca:650,t:"efb",s:"278×175×175",p:"R",pr:345,st:"in",pop:5},
+  {b:"Energizer",m:"AGM 70",ah:70,cca:760,t:"agm",s:"278×175×190",p:"R",pr:495,st:"in",pop:6},
+  {b:"Energizer",m:"AGM 80",ah:80,cca:800,t:"agm",s:"315×175×190",p:"R",pr:560,st:"order",pop:3}
+];
+const BRANDS = ["VARTA","Mutlu","Povver","Energizer"];
+const BCOL = {VARTA:"#123a8c",Mutlu:"#c0151f",Povver:"#1c1f26",Energizer:"#0d7a3c"};
+const TYPES = {std:"სტანდარტული",efb:"EFB",agm:"AGM",sfb:"SFB"};
+const AH = [{k:"a",l:"50 Ah-მდე",f:x=>x<=50},{k:"b",l:"51–65 Ah",f:x=>x>50&&x<=65},{k:"c",l:"66–80 Ah",f:x=>x>65&&x<=80},{k:"d",l:"80 Ah-ზე მეტი",f:x=>x>80}];
+const POL = {R:"მარჯვნივ",L:"მარცხნივ"};
+const STOCK = {in:"მარაგშია",low:"ცოტა დარჩა",order:"შეკვეთით"};
+const SIZES = [...new Set(DATA.map(d=>d.s))].sort((a,b)=>parseInt(a)-parseInt(b));
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const box = '<span class="check__box"><svg class="i"><use href="#i-check"/></svg></span>';
+const opt = (name,val,label) => `<li><label class="check" data-k="${name}:${esc(val)}"><input type="checkbox" name="${name}" value="${esc(val)}">${box}<span class="check__txt">${label}</span><span class="check__n"></span></label></li>`;
+
+$("f-brand").innerHTML = BRANDS.map(b=>opt("brand",b,esc(b))).join("");
+$("f-type").innerHTML = Object.entries(TYPES).map(([k,l])=>opt("type",k,l)).join("");
+$("f-ah").innerHTML = AH.map(a=>opt("ah",a.k,a.l)).join("");
+$("f-pol").innerHTML = Object.entries(POL).map(([k,l])=>opt("pol",k,`„+“ ${l}`)).join("");
+$("f-size").innerHTML = SIZES.map(s=>opt("size",s,s)).join("");
+
+const form = $("flt");
+function state(){
+  const g = n => [...form.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
+  return {brand:g("brand"),type:g("type"),ah:g("ah"),pol:g("pol"),size:g("size"),
+    instock:form.instock.checked,cca:+$("f-cca").value,pmin:+$("pmin").value||0,pmax:+$("pmax").value||0};
+}
+function match(d,s,skip){
+  if(skip!=="brand"&&s.brand.length&&!s.brand.includes(d.b))return false;
+  if(skip!=="type"&&s.type.length&&!s.type.includes(d.t))return false;
+  if(skip!=="ah"&&s.ah.length&&!AH.some(a=>s.ah.includes(a.k)&&a.f(d.ah)))return false;
+  if(skip!=="pol"&&s.pol.length&&!s.pol.includes(d.p))return false;
+  if(skip!=="size"&&s.size.length&&!s.size.includes(d.s))return false;
+  if(s.instock&&d.st==="order")return false;
+  if(d.cca<s.cca)return false;
+  if(s.pmin&&d.pr<s.pmin)return false;
+  if(s.pmax&&d.pr>s.pmax)return false;
+  return true;
+}
+const TEST = {brand:(d,v)=>d.b===v,type:(d,v)=>d.t===v,pol:(d,v)=>d.p===v,size:(d,v)=>d.s===v,ah:(d,v)=>AH.find(a=>a.k===v).f(d.ah)};
+
+function battery(d){
+  const c = BCOL[d.b]||"#333", agm = d.t==="agm";
+  return `<svg viewBox="0 0 200 150" aria-hidden="true">
+    <ellipse cx="100" cy="134" rx="74" ry="7" fill="#15171b" opacity=".12"/>
+    <rect x="30" y="40" width="140" height="90" rx="8" fill="${agm?"#2a2e36":"#3a3f49"}"/>
+    <rect x="30" y="40" width="140" height="14" rx="6" fill="${agm?"#15171b":"#262a31"}"/>
+    <rect x="44" y="28" width="16" height="14" rx="3" fill="${d.p==="R"?"#8c949f":"#d6262f"}"/>
+    <rect x="140" y="28" width="16" height="14" rx="3" fill="${d.p==="R"?"#d6262f":"#8c949f"}"/>
+    <text x="${d.p==="R"?148:52}" y="24" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="14" fill="#d6262f">+</text>
+    <rect x="40" y="64" width="120" height="52" rx="4" fill="${c}"/>
+    <rect x="40" y="64" width="120" height="6" rx="3" fill="#fff" opacity=".18"/>
+    <text x="100" y="88" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="900" font-size="17" fill="#fff">${esc(d.b.toUpperCase())}</text>
+    <text x="100" y="106" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="11" fill="#fff" opacity=".85">${d.ah}Ah · ${d.cca}A</text>
+  </svg>`;
+}
+function card(d){
+  const name = `${d.b} ${d.m}`;
+  const msg = `გამარჯობა! მაინტერესებს ${name} (${d.ah} Ah, ${d.cca} A, „+“ ${POL[d.p]}). გაქვთ მარაგში?`;
+  return `<li class="pcard">
+    <div class="pic pcard__pic">${battery(d)}</div>
+    <div class="pcard__body">
+      <span class="pcard__tag pcard__tag--${d.t}">${TYPES[d.t]}</span>
+      <p class="pcard__brand">${esc(d.b)}</p>
+      <h3 class="pcard__title">${esc(d.m)}</h3>
+      <p class="pcard__spec">${d.ah} Ah · ${d.cca} A</p>
+      <ul class="pcard__meta">
+        <li><svg class="i" aria-hidden="true"><use href="#i-box"/></svg>${esc(d.s)} მმ</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>„+“ ${POL[d.p]}</li>
+      </ul>
+      <div class="pcard__buy"><span class="price">${d.pr} ₾</span><span class="stock stock--${d.st}">${STOCK[d.st]}</span></div>
+    </div>
+    <div class="pcard__act"><a class="btn btn--wa" href="https://wa.me/995558111951?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" aria-label="${esc(name)} — შეუკვეთე WhatsApp-ზე"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>შეუკვეთე WhatsApp-ზე</a></div>
+  </li>`;
+}
+
+const SORTS = {pop:(a,b)=>b.pop-a.pop||a.pr-b.pr,pa:(a,b)=>a.pr-b.pr,pd:(a,b)=>b.pr-a.pr,ah:(a,b)=>b.ah-a.ah||a.pr-b.pr,cca:(a,b)=>b.cca-a.cca||a.pr-b.pr};
+
+function render(){
+  const s = state();
+  const list = DATA.filter(d=>match(d,s)).sort(SORTS[$("sort").value]);
+  $("grid").innerHTML = list.map(card).join("");
+  $("count").textContent = list.length;
+  $("empty").hidden = list.length>0;
+  // counts next to each option, given the other filters
+  form.querySelectorAll(".check[data-k]").forEach(l=>{
+    const [n,v] = l.dataset.k.split(":");
+    const c = DATA.filter(d=>match(d,s,n)&&TEST[n](d,v)).length;
+    l.querySelector(".check__n").textContent = c;
+    l.classList.toggle("is-zero", c===0 && !l.querySelector("input").checked);
+  });
+  // active filter chips
+  const chips = [];
+  form.querySelectorAll("input[type=checkbox]:checked").forEach(i=>chips.push({id:i.name+":"+i.value,l:i.closest(".check").querySelector(".check__txt").textContent}));
+  if(s.cca) chips.push({id:"cca",l:`${s.cca}+ A`});
+  if(s.pmin||s.pmax) chips.push({id:"price",l:`${s.pmin||0}–${s.pmax||"∞"} ₾`});
+  $("chips").innerHTML = chips.map(c=>`<button type="button" class="chip" data-id="${esc(c.id)}">${esc(c.l)}<svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span class="sr-only">მოხსნა</span></button>`).join("");
+  $("fn").textContent = chips.length; $("fn").hidden = !chips.length;
+  try{localStorage.setItem("alda-cat",JSON.stringify({s,sort:$("sort").value}))}catch(e){}
+}
+
+function clearAll(){form.reset();setTimeout(render)}
+form.addEventListener("input",render);
+form.addEventListener("change",render);
+form.addEventListener("reset",()=>setTimeout(render));
+$("sort").addEventListener("change",render);
+$("reset2").addEventListener("click",clearAll);
+$("chips").addEventListener("click",e=>{
+  const b = e.target.closest(".chip"); if(!b) return;
+  const id = b.dataset.id;
+  if(id==="cca") $("f-cca").value="0";
+  else if(id==="price"){$("pmin").value="";$("pmax").value=""}
+  else { const [n,v]=id.split(/:(.*)/s); const i=[...form.querySelectorAll(`input[name=${n}]`)].find(x=>x.value===v); if(i) i.checked=false; }
+  render();
+});
+$("ftoggle").addEventListener("click",()=>{
+  const open = form.classList.toggle("is-closed")===false;
+  $("ftoggle").setAttribute("aria-expanded",open);
+});
+
+// restore the visitor's last filters on this device
+try{
+  const saved = JSON.parse(localStorage.getItem("alda-cat")||"null");
+  if(saved){
+    for(const n of ["brand","type","ah","pol","size"]) form.querySelectorAll(`input[name=${n}]`).forEach(i=>i.checked=(saved.s[n]||[]).includes(i.value));
+    form.instock.checked=!!saved.s.instock; $("f-cca").value=String(saved.s.cca||0);
+    $("pmin").value=saved.s.pmin||""; $("pmax").value=saved.s.pmax||"";
+    if(SORTS[saved.sort]) $("sort").value=saved.sort;
+  }
+}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d6262f">
+<meta name="robots" content="noindex">
+<title>შეკვეთის მოთხოვნა — ალდამოტორსი</title>
+<style>
+  :root{--red:#d6262f;--red-dk:#7a0c11;--ink:#2a2e35;--mute:#4f5660;--line:#e2e6ed;--soft:#f5f6f8;--ok:#0a4426;--ok-bg:#e7f4ea;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans Georgian","Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--soft);line-height:1.5}
+  .top{background:#fff;border-bottom:1px solid var(--line)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:.02em;color:var(--ink);text-decoration:none;font-size:20px}
+  .logo span{color:var(--red)}
+  .top a.tel{color:var(--ink);text-decoration:none;font-weight:600}
+  h1{font-size:28px;margin:32px 0 6px}
+  .lead{color:var(--mute);margin:0 0 24px}
+  form,.done{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:40px}
+  fieldset{border:0;margin:0 0 22px;padding:0}
+  legend,label.l{display:block;font-weight:600;margin-bottom:6px}
+  .req{color:var(--red)}
+  .opt{color:var(--mute);font-weight:400;font-size:14px}
+  input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #c9ced8;border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+  textarea{min-height:84px;resize:vertical}
+  .row{margin-bottom:18px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){.grid2{grid-template-columns:1fr}}
+  .choice{display:flex;gap:10px;align-items:flex-start;border:1px solid #c9ced8;border-radius:10px;padding:12px 14px;cursor:pointer}
+  .choice:has(input:checked){border-color:var(--red);background:#fdf3f3}
+  .choice input{margin-top:4px;accent-color:var(--red)}
+  .choice small{display:block;color:var(--mute)}
+  .hint{font-size:14px;color:var(--mute);margin-top:4px}
+  .err{font-size:14px;color:var(--red);margin-top:4px;display:none}
+  .invalid .err{display:block}
+  .invalid input,.invalid select{border-color:var(--red)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border:0;border-radius:10px;padding:14px 22px;cursor:pointer;text-decoration:none}
+  .btn--red{background:var(--red);color:#fff;width:100%}
+  .btn--red:hover{background:#b81f27}
+  .btn--wa{background:#25d366;color:#08311a}
+  .btn--ghost{background:#fff;color:var(--ink);border:1px solid #c9ced8}
+  .privacy{font-size:13px;color:var(--mute);margin-top:12px;text-align:center}
+  .done{display:none}
+  .done h2{margin-top:0;color:var(--ok)}
+  .sum{background:var(--soft);border-radius:10px;padding:14px 16px;margin:16px 0}
+  .sum dt{font-size:13px;color:var(--mute)}
+  .sum dd{margin:0 0 10px;font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="ALDAMOTORS — მთავარი"><img src="../assets/logo-h.png" alt="ALDAMOTORS" width="494" height="128" style="display:block;height:44px;width:auto"></a>
+  <a class="tel" href="tel:+995558111951">558 11 19 51</a>
+</div></header>
+
+<main class="wrap">
+  <h1>შეკვეთის მოთხოვნა</h1>
+  <p class="lead">შეავსე ფორმა და დაგიკავშირდებით ფასისა და მიწოდების დროის დასაზუსტებლად.</p>
+
+  <form id="order" novalidate>
+    <div class="row" data-f="name">
+      <label class="l" for="name">სახელი <span class="req">*</span></label>
+      <input type="text" id="name" name="name" autocomplete="name" required>
+      <div class="err">მიუთითე სახელი.</div>
+    </div>
+
+    <div class="row" data-f="phone">
+      <label class="l" for="phone">ტელეფონი <span class="req">*</span></label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="5XX XX XX XX" required>
+      <div class="err">მიუთითე მობილურის ნომერი, მაგ.: 555 12 34 56</div>
+    </div>
+
+    <fieldset data-f="battery">
+      <legend>აკუმულატორი <span class="req">*</span></legend>
+      <div class="grid2">
+        <div>
+          <label class="l" for="brand">ბრენდი</label>
+          <select id="brand" name="brand" required>
+            <option value="">— აირჩიე —</option>
+            <option value="VARTA">VARTA (40–60 Ah · სტანდარტული, AGM)</option>
+            <option value="Mutlu">Mutlu (75 Ah · SFB)</option>
+            <option value="Povver">Povver (44–75 Ah · SFB, EFB)</option>
+            <option value="Energizer">Energizer (70 Ah · AGM)</option>
+            <option value="help">არ ვიცი — დამეხმარეთ შერჩევაში</option>
+          </select>
+        </div>
+        <div>
+          <label class="l" for="car">მანქანის მარკა, მოდელი, წელი <span class="opt">(სურვილისამებრ)</span></label>
+          <input type="text" id="car" name="car" placeholder="მაგ.: Toyota Prius 2012">
+        </div>
+      </div>
+      <div class="err">აირჩიე ბრენდი ან „დამეხმარეთ შერჩევაში“.</div>
+    </fieldset>
+
+    <fieldset data-f="method">
+      <legend>მიღების წესი <span class="req">*</span></legend>
+      <div class="grid2">
+        <label class="choice"><input type="radio" name="method" value="delivery" checked>
+          <span>მიტანა მისამართზე<small>24/7, თბილისში</small></span></label>
+        <label class="choice"><input type="radio" name="method" value="pickup">
+          <span>მაღაზიიდან წაღება<small>წერეთლის გამზ. 59 · 10:00–19:00</small></span></label>
+      </div>
+    </fieldset>
+
+    <div class="row" data-f="address" id="addrRow">
+      <label class="l" for="address">მისამართი <span class="req">*</span></label>
+      <input type="text" id="address" name="address" autocomplete="street-address" placeholder="ქუჩა, ნომერი, უბანი">
+      <div class="err">მიტანისთვის მიუთითე მისამართი.</div>
+    </div>
+
+    <fieldset>
+      <legend>გადახდა</legend>
+      <label class="choice"><input type="checkbox" name="installment" id="installment" value="yes">
+        <span>მსურს 0% განვადება<small>პირობებს დაგიზუსტებთ ზარისას</small></span></label>
+    </fieldset>
+
+    <div class="row">
+      <label class="l" for="note">კომენტარი <span class="opt">(სურვილისამებრ)</span></label>
+      <textarea id="note" name="note" placeholder="მაგ.: სასურველი დრო, ძველი აკუმულატორის მონაცემები"></textarea>
+    </div>
+
+    <button class="btn btn--red" type="submit">მოთხოვნის გაგზავნა</button>
+    <p class="privacy">შენს მონაცემებს გამოვიყენებთ მხოლოდ ამ შეკვეთისთვის.</p>
+  </form>
+
+  <section class="done" id="done" aria-live="polite">
+    <h2>გმადლობთ! მოთხოვნა მზადაა</h2>
+    <p>გაგზავნე ის WhatsApp-ით ან დაგვირეკე — შეკვეთას მაშინვე დავადასტურებთ.</p>
+    <dl class="sum" id="sum"></dl>
+    <div class="actions">
+      <a class="btn btn--wa" id="waBtn" href="#" target="_blank" rel="noopener">გაგზავნა WhatsApp-ით</a>
+      <a class="btn btn--ghost" href="tel:+995558111951">დარეკვა: 558 11 19 51</a>
+      <button class="btn btn--ghost" type="button" id="edit">რედაქტირება</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var WA = "995558111951";
+  var f = document.getElementById('order');
+  var done = document.getElementById('done');
+  var addrRow = document.getElementById('addrRow');
+
+  // Preselect brand from ?brand=VARTA so product cards can link here
+  var qb = new URLSearchParams(location.search).get('brand');
+  if (qb) { var o = [].find.call(f.brand.options, function(x){return x.value.toLowerCase()===qb.toLowerCase();}); if (o) o.selected = true; }
+
+  function method(){ return f.querySelector('input[name=method]:checked').value; }
+  function syncAddr(){ addrRow.hidden = method() !== 'delivery'; }
+  f.addEventListener('change', syncAddr); syncAddr();
+
+  function normPhone(v){
+    var d = v.replace(/\D/g,'');
+    if (d.indexOf('995')===0 && d.length===12) d = d.slice(3);
+    return /^5\d{8}$/.test(d) ? d : null;
+  }
+  function fmtPhone(d){ return d.slice(0,3)+' '+d.slice(3,5)+' '+d.slice(5,7)+' '+d.slice(7); }
+  function mark(name, bad){ f.querySelector('[data-f='+name+']').classList.toggle('invalid', bad); return bad; }
+
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var phone = normPhone(f.phone.value);
+    var bad = [
+      mark('name', !f.name.value.trim()),
+      mark('phone', !phone),
+      mark('battery', !f.brand.value),
+      mark('address', method()==='delivery' && !f.address.value.trim())
+    ];
+    if (bad.some(Boolean)) { var first = f.querySelector('.invalid input, .invalid select'); if (first) first.focus(); return; }
+
+    var rows = [
+      ['სახელი', f.name.value.trim()],
+      ['ტელეფონი', fmtPhone(phone)],
+      ['აკუმულატორი', f.brand.value==='help' ? 'დახმარება შერჩევაში' : f.brand.value],
+      ['მანქანა', f.car.value.trim()],
+      ['მიღება', method()==='delivery' ? 'მიტანა: '+f.address.value.trim() : 'მაღაზიიდან წაღება'],
+      ['გადახდა', f.installment.checked ? '0% განვადება' : 'სრულად'],
+      ['კომენტარი', f.note.value.trim()]
+    ].filter(function(r){ return r[1]; });
+
+    var sum = document.getElementById('sum'); sum.innerHTML = '';
+    rows.forEach(function(r){
+      var dt = document.createElement('dt'); dt.textContent = r[0];
+      var dd = document.createElement('dd'); dd.textContent = r[1];
+      sum.appendChild(dt); sum.appendChild(dd);
+    });
+    var text = 'გამარჯობა! შეკვეთის მოთხოვნა:\n' + rows.map(function(r){ return r[0]+': '+r[1]; }).join('\n');
+    document.getElementById('waBtn').href = 'https://wa.me/'+WA+'?text='+encodeURIComponent(text);
+
+    f.style.display = 'none'; done.style.display = 'block'; done.scrollIntoView({behavior:'smooth'});
+  });
+
+  document.getElementById('edit').addEventListener('click', function(){
+    done.style.display = 'none'; f.style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
