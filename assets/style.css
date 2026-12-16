@@ -1,6 +1,6 @@
 /* ALDAMOTORS preview copy of the dev site's stylesheet (assets/style.css), trimmed to what the home page and
    battery finder use. Fonts load from Google Fonts here instead of the site's self-hosted files. Preview only. */
-@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=Noto+Sans+Georgian:wght@400..800&display=swap");
+/* Fonts are loaded with <link> tags in each page's <head> (faster than @import). */
 
 :root{
   --ink:#15171b; --ink-2:#2a2e36; --muted:#5b616e; --line:#e3e6eb; --line-2:#d2d7df;
