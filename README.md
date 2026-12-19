@@ -21,3 +21,19 @@ This swaps the address everywhere, removes the preview `noindex` tags and opens 
 with a link to the sitemap. The order form page stays `noindex` on purpose.
 
 Still to fill in before launch: real content on the oils and antifreeze pages.
+
+## Hidden pages (coming soon)
+
+The batteries, oils and antifreeze pages are hidden for now:
+
+- every link to them (header, phone menu, category bar, footer, home page buttons, breadcrumbs) has a
+  `data-soon` attribute, and one rule at the end of `assets/style.css` hides everything with it;
+- each of the three pages sends visitors to the home page (a line between `soon:start` and `soon:end`
+  at the top of the page);
+- their entries in `sitemap.xml` are commented out with `<!-- soon: ... -->`.
+
+To show them again, run this from the repository root, then commit and push:
+
+```
+python3 tools/show-hidden-pages.py
+```
