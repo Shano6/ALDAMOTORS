@@ -459,3 +459,8 @@ a.map{display:block;color:inherit;text-decoration:none}
 .util__lang a{font-weight:700}
 .ft__langs{margin-top:10px;font-size:14px}
 .ft__langs a{color:inherit}
+
+/* ---------- Coming soon (Dec 2026): batteries, oils and antifreeze are hidden for now.
+   Every link to those pages carries data-soon. Delete this rule to show them again
+   (see README, "Hidden pages"). ---------- */
+[data-soon]{display:none!important}
