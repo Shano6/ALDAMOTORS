@@ -20,5 +20,4 @@ python3 tools/go-live.py https://YOUR-DOMAIN/ --launch
 This swaps the address everywhere, removes the preview `noindex` tags and opens `robots.txt`
 with a link to the sitemap. The order form page stays `noindex` on purpose.
 
-Still to fill in before launch: opening days for the hours (only "10:00–18:00" is known, so hours are left
-out of the structured data), and real content on the oils and antifreeze pages.
+Still to fill in before launch: real content on the oils and antifreeze pages.
