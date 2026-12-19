@@ -1,4 +1,4 @@
 # Preview build: search engines are blocked until launch.
-# At launch run: python3 tools/go-live.py https://YOUR-DOMAIN/ --launch
+# At launch run: python3 tools/go-live.py https://aldamotors.ge/ --launch
 User-agent: *
 Disallow: /

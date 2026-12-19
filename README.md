@@ -9,15 +9,15 @@ Every page has its own Georgian title and description, a canonical link, Open Gr
 share tags (share image: `assets/og-image.jpg`), icons, and structured data
 (`AutoPartsStore` on the home and contact pages, breadcrumbs on inner pages). `sitemap.xml` lists the pages.
 
-The site address used in all of these is in `tools/site-url.txt` (now the GitHub Pages preview address).
+The site address used in all of these is in `tools/site-url.txt` (now `https://aldamotors.ge/`, served by GitHub Pages through the `CNAME` file).
 
-**At launch**, once the real domain is known:
+**At launch**, to open the site to search engines:
 
 ```
-python3 tools/go-live.py https://YOUR-DOMAIN/ --launch
+python3 tools/go-live.py https://aldamotors.ge/ --launch
 ```
 
-This swaps the address everywhere, removes the preview `noindex` tags and opens `robots.txt`
+This keeps the address (or swaps it, if you give a new one), removes the preview `noindex` tags and opens `robots.txt`
 with a link to the sitemap. The order form page stays `noindex` on purpose.
 
 Still to fill in before launch: real content on the oils and antifreeze pages.
