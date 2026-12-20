@@ -1,6 +1,6 @@
 # ALDAMOTORS website (client preview)
 
-Static site for ALDAMOTORS, Tbilisi car batteries. Open `index.html`. Hosted with GitHub Pages.
+Static site for ALDAMOTORS, Tbilisi car batteries. Hosted with GitHub Pages at aldamotors.ge. Internal links use folder addresses (`contact/`, not `contact/index.html`) to match the canonical URLs, so preview it with a local server: `python3 -m http.server` in the repository root, then open http://localhost:8000/.
 Live at https://aldamotors.ge/ and open to search engines (launched Dec 2026). The order form page stays `noindex`.
 
 ## SEO
